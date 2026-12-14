@@ -19,6 +19,7 @@
 | Giỏ hàng, voucher, đặt hàng có transaction và trừ tồn kho | `basket.php`, `includes/basket.php` |
 | API giỏ hàng bằng AJAX | `api/basket.php` |
 | Quản trị sản phẩm: thêm, sửa, xóa, tìm kiếm | `admin_products.php` |
+| Quản trị đơn hàng: cập nhật trạng thái đơn, hoàn kho & trừ điểm WinX trong transaction | `orders.php` |
 | Nhập / xuất CSV UTF-8 và tệp CSV mẫu | `admin_products.php`, `samples/products_sample.csv` |
 | Điều phối chung, chốt nhiệm vụ, kiểm tra trước khi nộp | `PHAN_CONG.md` |
 
@@ -43,6 +44,7 @@
 | Viết thẻ sản phẩm dùng chung | `includes/product_card.php` |
 | Viết giao diện giỏ hàng, khung giỏ hàng trượt, thông báo | `basket.php`, `includes/header.php`, `includes/footer.php` |
 | Viết giao diện quản trị sản phẩm | `admin_products.php` |
+| Giao diện theo dõi và cập nhật trạng thái đơn hàng | `orders.php` |
 | Ghi lại kết quả chạy thử do Tester báo | `PROGRESS.md` |
 
 ### 4. PAOTHOR_THAN_SA_MAY — 2023A107

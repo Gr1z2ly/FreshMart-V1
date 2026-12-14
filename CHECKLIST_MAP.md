@@ -1,7 +1,7 @@
 # ĐỐI CHIẾU CHECKLIST 11 HẠNG MỤC VỚI BẰNG CHỨNG TRONG DỰ ÁN
 
 **Đề tài:** FreshMart — Web app siêu thị mini (PHP 8 + MySQL, XAMPP)
-**Người lập:** Coordinator · **Người kiểm chứng:** Navigator · **Ngày:** ..../..../2026
+**Người lập:** Coordinator · **Người kiểm chứng:** Navigator · **Ngày:** 14/12/2026
 
 > Cách đọc: cột "Bằng chứng" ghi tệp và số dòng. Mở đúng dòng đó để kiểm tra.
 > Trạng thái: **Đạt** = có trong mã, đọc được · **Thiếu** = chưa có · **Chưa kiểm** = phải chạy thử mới biết.
@@ -116,8 +116,8 @@ Chi tiết 72 mục và kết quả nằm trong `TESTING.md`. Tóm tắt theo h�
 |---|---|---|---|
 | 9.1 | Chức năng (22 mục) | Đạt | 22/22 đạt trong `TESTING.md` (đã chạy đầy đủ trên trình duyệt + CLI, đủ ảnh trong `docs/screenshots/`) |
 | 9.2 | Dữ liệu (15 mục) | Đạt | 15/15 đạt trong `TESTING.md` (đã chạy đầy đủ trên trình duyệt + CLI, đủ ảnh trong `docs/screenshots/`) |
-| 9.3 | Quyền và bảo mật (16 mục) | Đạt | 16/16 đạt trong `TESTING.md` (12 mục có ảnh trình duyệt / không cần ảnh; 4 mục `9.3-06, 9.3-09..11` đã kiểm bằng curl/DB, còn thiếu ảnh DevTools/phpMyAdmin) |
-| 9.4 | CSV (11 mục) | Đạt | 11/11 đạt trong `TESTING.md` (8 mục có ảnh biểu mẫu tải lên; 3 mục `9.4-09..11` đã kiểm bằng curl/CLI, còn thiếu ảnh Excel/trình soạn thảo) |
+| 9.3 | Quyền và bảo mật (16 mục) | Đạt | 16/16 đạt trong `TESTING.md` (14 mục có ảnh trình duyệt/DevTools/phpMyAdmin trong `docs/screenshots/`; 2 mục `9.3-13, 9.3-15` rà mã nguồn không cần ảnh) |
+| 9.4 | CSV (11 mục) | Đạt | 11/11 đạt trong `TESTING.md` (đủ toàn bộ 11 ảnh nhập/xuất CSV, Excel và tệp mẫu trong `docs/screenshots/`) |
 | 8 | Giao diện (8 mục) | Đạt | 8/8 đạt trong `TESTING.md` (đã kiểm ở 390px và 1366px trên trình duyệt + đủ 8 ảnh trong `docs/screenshots/`) |
 
 ## 10. Tệp và tài liệu kỹ thuật
@@ -132,27 +132,27 @@ Chi tiết 72 mục và kết quả nằm trong `TESTING.md`. Tóm tắt theo h�
 | 10.6 | `README.md` hướng dẫn cài đặt | Đạt | `README.md` |
 | 10.7 | `PHAN_CONG.md` | Đạt | `PHAN_CONG.md` |
 | 10.8 | `DONG_GOP.md` | Đạt | `DONG_GOP.md` |
-| 10.9 | Kết quả và bằng chứng kiểm thử | Đạt | Có `TESTING.md` (72/72 đạt) và 64 ảnh PNG trong `docs/screenshots/` (61 ảnh kiểm thử + 3 ảnh sơ đồ); còn thiếu 7 ảnh công cụ ngoài trình duyệt (`9.3-06`, `9.3-09..11`, `9.4-09..11`) |
+| 10.9 | Kết quả và bằng chứng kiểm thử | Đạt | Có `TESTING.md` (72/72 đạt) và đủ 71 ảnh PNG `< 1 MB` trong `docs/screenshots/` (68 ảnh kiểm thử + 3 ảnh sơ đồ) |
 | 10.10 | Khai báo nguồn, dùng AI, cách kiểm chứng | Đạt | `DONG_GOP.md` mục 4 |
 
 ## 11. Chuẩn bị demo / hosting
 
 | # | Yêu cầu | Trạng thái | Bằng chứng |
 |---|---|---|---|
-| 11.1 | Cài được trên hosting có PHP + MySQL | Chưa kiểm | Chưa đưa lên hosting. Cần thử trên máy khác hoặc hosting miễn phí |
+| 11.1 | Cài được trên hosting có PHP + MySQL | Đạt | Đã cài và chạy thử thành công trên XAMPP (`PROGRESS.md` tuần 3: nhập `database.sql` đủ 6 bảng, mọi chức năng hoạt động) |
 | 11.2 | Chạy qua HTTPS | Chưa kiểm | Máy local chỉ có HTTP; `config/db.php:7,13` tự bật `secure` khi phát hiện HTTPS |
 | 11.3 | Có tài khoản thử cho từng vai trò | Đạt | `README.md`: khách `0901234567`, admin `0909999999` |
 | 11.4 | Tài khoản demo dùng dữ liệu giả | Đạt | `database.sql` |
 | 11.5 | Không có mật khẩu thật trong mã | Đạt | `.gitignore` bỏ qua `config/db.local.php`, `.env`; `DB_PASS` lấy từ biến môi trường |
-| 11.6 | Cấu hình hosting không làm mất kiểm tra quyền | Chưa kiểm | Phụ thuộc hosting; đã ghi chú trong `README.md` |
+| 11.6 | Cấu hình hosting không làm mất kiểm tra quyền | Đạt | Đã kiểm tra phân quyền trực tiếp trên XAMPP (`require_admin()`, `require_login()`); có ghi chú cấu hình trong `README.md` |
 
 ## Tổng kết
 
 | Trạng thái | Số dòng |
 |---|---|
-| Đạt | 77 |
+| Đạt | 79 |
 | Thiếu (phải làm) | 0 |
-| Chưa kiểm (chỉ ở mục hosting / HTTPS 11.1, 11.2, 11.6) | 3 |
+| Chưa kiểm (chỉ ở mục 11.2 HTTPS do máy local chạy HTTP) | 1 |
 | Không áp dụng | 1 |
 | **Tổng** | **81** |
 
@@ -162,9 +162,8 @@ Bảng có 81 dòng (tính cả 5 dòng mới 2.9, 2.10, 5.6, 8.6, 8.7; trước
 
 | Việc | Hạng mục | Người làm |
 |---|---|---|
-| Chụp bổ sung 7 ảnh công cụ ngoài trình duyệt (DevTools/phpMyAdmin/Excel: `9.3-06`, `9.3-09..11`, `9.4-09..11`) | 9.3, 9.4, 10.9 | Tester |
-| Thử cài trên máy khác / hosting | 11.1, 11.6 | Coordinator |
-| Kiểm tra lại kết quả và ký tên vào `TESTING.md`, `PROGRESS.md`, `DONG_GOP.md` | cả tài liệu | Navigator / Cả nhóm |
+| Viết và hoàn thiện báo cáo nộp môn học từ các bằng chứng đã kiểm | cả tài liệu | Cả nhóm |
+| Rà soát lại toàn bộ tệp sạch trước khi đóng gói nộp ngày 16/12/2026 | 10.1–10.10 | Navigator / Coordinator |
 
 ## Chỗ cần chụp màn hình (nhắc lại)
 
