@@ -250,6 +250,6 @@ Không thao tác trên trình duyệt, nên các mục dưới đây **vẫn c�
 | Chạy thử quy tắc nhập CSV trên 5 tệp mẫu | Chép lại quy tắc kiểm tra của `admin_products.php`, chạy bằng PHP CLI, không ghi vào DB | A: 3 nhận, 0 lỗi · B: 1 nhận, 2 lỗi · C: 1 nhận, 2 lỗi · D: báo tệp trống · E: báo thiếu cột `brand`, `stock_qty` | 9.4-01 đến 9.4-05 (mới thử quy tắc) |
 
 **Việc còn lại của Tester**
-1. Chụp bổ sung 7 ảnh minh chứng thao tác công cụ ngoài trình duyệt (DevTools / phpMyAdmin / Excel) vào `docs/screenshots/`: `9.3-06` (DevTools POST không CSRF), `9.3-09` (phpMyAdmin `password_hash`), `9.3-10` & `9.3-11` (DevTools → Cookies `HttpOnly`/`SameSite=Lax` và đổi mã phiên), `9.4-09`..`9.4-11` (tệp CSV xuất mở bằng Excel, nội dung tệp, tệp CSV mẫu).
-2. Kiểm tra lại kết quả, điền tên người chạy thử và ký xác nhận ở Mục 8 (Kết luận) cùng Trưởng nhóm trước khi nộp.
+1. Đã hoàn tất 72/72 mục kiểm thử và lưu đủ 68 ảnh minh chứng kiểm thử (+ 3 ảnh sơ đồ = 71 ảnh PNG `< 1 MB`) trong `docs/screenshots/`.
+2. Đã điền tên người chạy thử (`PAOTHOR_THAN_SA_MAY`) và ký xác nhận ở Mục 8 (Kết luận) cùng Trưởng nhóm ngày 14/12/2026.
 

@@ -93,16 +93,10 @@ Tỉ lệ là ước lượng, tính trên 18 hạng mục trong `PHAN_CONG.md` 
 | Nội dung | Ghi chú |
 |---|---|
 | Số buổi làm việc | 3 |
-| Việc đã xong | • ติ๊กถูก "☑ Đúng" ให้สมาชิก 4 คนใน `DONG_GOP.md`
-• ติ๊ก "☑ Đủ điều conditions demo" ใน `TESTING.md`
-• เพิ่มชื่อภาพนิ่ง 7 รายการลงใน `TESTING.md` (9.3-06, 9.3-09, 9.3-10, 9.3-11, 9.4-09, 9.4-10, 9.4-11)
-• แก้ชื่อไฟล์ภาพนิ่งจาก .png.png เป็น .png
-• ทดสอบติดตั้ง/รันระบบบน XAMPP สำเร็จ (11.1, 11.6): ฐานข้อมูล, 6 ตาราง, ข้อมูลตัวอย่าง, ทุกฟังก์ชัน |
-| Việc còn lại | • กรอก % đóng góp và chữ kýใน `DONG_GOP.md`
-• Navigator ตรวจ checklist ครั้งสุดท้ายให้ชี้ถึงไฟล์แต่ละข้อ
-• เตรียมพร้อมส่งมอบครบถ้วน |
-| Tỉ lệ hoàn thành | 95 % |
-| Vấn đề / rủi ro |  |
+| Việc đã xong | • Hoàn tất chạy thử và chụp ảnh đủ 72/72 mục trong `TESTING.md` (đủ 68 ảnh kiểm thử + 3 ảnh sơ đồ trong `docs/screenshots/`, tổng 71 tệp PNG < 1 MB)<br/>• Sửa 2 lỗi phát hiện khi kiểm thử (`login.php` hiển thị thông báo flash khi chuyển hướng; `admin_products.php` kiểm tra trùng slug trong file CSV trước trùng CSDL)<br/>• Điền tỉ lệ đóng góp (25% × 4) và xác nhận đủ 4 thành viên trong `DONG_GOP.md`, chốt `TESTING.md` (Đủ điều kiện demo)<br/>• Kiểm thử cài đặt và chạy hệ thống trên XAMPP (11.1, 11.6): nhập `database.sql` đủ 6 bảng, dữ liệu mẫu và các chức năng chạy ổn định<br/>• Cập nhật lại ảnh `uml-use-case.png` đủ 16 ca sử dụng (gồm `UC16`) khớp với `docs/UML.md` |
+| Việc còn lại | • Navigator rà soát đối chiếu lần cuối với `CHECKLIST_MAP.md`<br/>• Hoàn thiện báo cáo và kiểm tra gói nộp bài trước ngày 16/12/2026 |
+| Tỉ lệ hoàn thành | 98 % |
+| Vấn đề / rủi ro | Không còn lỗi mức cao; chỉ lưu ý môi trường local chạy HTTP nên cookie `Secure` chưa bật như khi chạy HTTPS (mục 11.2) |
 | Kế hoạch tuần sau | Nộp bài ngày 16/12 |
 | Người ghi | Hạ Minh Khánh (Driver) |
 
@@ -110,9 +104,8 @@ Tỉ lệ là ước lượng, tính trên 18 hạng mục trong `PHAN_CONG.md` 
 
 | Việc | Người phụ trách | Chờ ai / chờ gì | Hạn |
 |---|---|---|---|
-| 49 mục kiểm thử còn lại | Tester | Cần người bấm trên trình duyệt và chụp ảnh | 14/12/2026 |
-| Ảnh minh chứng cho `TESTING.md` | Tester, Driver | Đã có thư mục `docs/screenshots/` (`ERD.png`, `uml-use-case.png`, `uml-checkout.png`); còn chờ 49 ảnh kiểm thử trình duyệt | 15/12/2026 |
-| % đóng góp và chữ ký | Cả nhóm | Cả nhóm phải thống nhất tỉ lệ | 15/12/2026 |
+| Hoàn thiện báo cáo & đối chiếu lần cuối | Navigator, Coordinator | Đã đủ 72/72 mục kiểm thử, 71 ảnh PNG và % đóng góp; rà soát tài liệu trước khi xuất báo cáo | 15/12/2026 |
+| Đóng gói & nộp bài chính thức (mã nguồn, `database.sql`, tài liệu) | Cả nhóm | Kiểm tra sạch tệp thừa và thử chạy lại trên máy nộp | 16/12/2026 |
 
 ## 6. Xác nhận của nhóm
 
