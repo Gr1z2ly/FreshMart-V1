@@ -128,9 +128,3 @@ erDiagram
 - **Tồn kho:** `sanpham.stock_qty` bị trừ khi đặt hàng, dùng `GREATEST(0, stock_qty - ?)` nên không xuống dưới 0.
 - **Điểm thành viên:** `taikhoan.points` tăng 1 điểm cho mỗi 1.000₫ của đơn hàng.
 - **Tên database:** file `database.sql` tạo `FreshMart`, nhưng MySQL trên Windows không phân biệt hoa thường nên trong máy XAMPP hiện là `freshmart`. Câu truy vấn trong mã không phụ thuộc tên này.
-
-## 6. Cách xem sơ đồ
-
-- **VS Code:** mở file này, bấm chuột phải → *Open Preview* (cần extension Markdown Preview Mermaid Support).
-- **Trình duyệt:** mở https://mermaid.live, dán phần trong khối ```mermaid``` ở mục 1.
-- **Xuất ảnh:** trong mermaid.live bấm *Actions* → *PNG* để lấy ảnh chèn vào báo cáo.

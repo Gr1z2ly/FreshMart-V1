@@ -102,7 +102,7 @@ require __DIR__ . '/includes/head.php';
 
         <div class="flex justify-center pt-gutter-xs">
           <span class="font-body text-label-md text-on-surface-variant">
-            Tài khoản mẫu: <code class="font-mono text-on-surface">0901234567</code> / <code class="font-mono text-on-surface">password123</code>
+            Tài khoản mẫu: <code class="font-mono text-on-surface">0909999999</code> / <code class="font-mono text-on-surface">password123</code>
           </span>
         </div>
 

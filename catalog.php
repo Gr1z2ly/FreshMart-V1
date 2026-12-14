@@ -74,13 +74,21 @@ require __DIR__ . '/includes/header.php';
 ?>
     <!-- Main Catalog Content -->
     <main class="flex-1 max-w-[1280px] w-full mx-auto px-page-margin py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
-      <!-- Filter Sidebar -->
-      <aside class="order-2 lg:order-1 lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-lg">
+      <!-- Mobile filter backdrop -->
+      <div id="catalog-filter-backdrop" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden" onclick="toggleCatalogFilter(false)" aria-hidden="true"></div>
+
+      <!-- Filter Sidebar: slide-in drawer on mobile, static sidebar on desktop -->
+      <aside id="catalog-filter-sidebar" aria-label="Bộ lọc danh mục" class="fixed inset-y-0 left-0 z-50 flex w-[85vw] max-w-[320px] -translate-x-full flex-col gap-gutter-lg overflow-y-auto border-r border-outline-variant bg-surface-container-lowest p-gutter-md shadow-xl transition-transform duration-300 ease-out lg:static lg:order-1 lg:col-span-3 lg:w-auto lg:max-w-none lg:translate-x-0 lg:rounded-md lg:border lg:shadow-none">
         <div class="flex items-center justify-between">
           <h2 class="font-body text-title-lg text-on-surface">Lọc theo gian hàng</h2>
-          <a href="catalog.php" class="text-primary hover:underline">
-            <span class="font-body text-label-md">Đặt lại</span>
-          </a>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="catalog.php" class="text-primary hover:underline">
+              <span class="font-body text-label-md">Đặt lại</span>
+            </a>
+            <button type="button" onclick="toggleCatalogFilter(false)" aria-label="Đóng bộ lọc" class="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high lg:hidden">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+          </div>
         </div>
 
         <div class="flex flex-col gap-gutter-sm">
@@ -126,6 +134,10 @@ require __DIR__ . '/includes/header.php';
             </span>
           </div>
           <form method="get" action="catalog.php" class="flex items-center gap-gutter-sm">
+            <button type="button" onclick="toggleCatalogFilter(true)" aria-controls="catalog-filter-sidebar" class="inline-flex min-h-[44px] items-center gap-1 rounded bg-primary px-gutter-sm py-gutter-xs font-body text-label-lg text-on-primary hover:bg-primary-container lg:hidden">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+              <span>Danh mục</span>
+            </button>
             <input type="hidden" name="cat" value="<?= h($activeCat) ?>">
             <?php if ($searchQuery !== ''): ?>
               <input type="hidden" name="q" value="<?= h($searchQuery) ?>">
@@ -162,8 +174,20 @@ require __DIR__ . '/includes/header.php';
       </section>
     </main>
 
-    <script>
+        <script>
       document.body.dataset.cardBtnClass = 'bg-primary text-on-primary hover:bg-primary-container';
-    </script>
+      function toggleCatalogFilter(open) {
+        const sidebar = document.getElementById('catalog-filter-sidebar');
+        const backdrop = document.getElementById('catalog-filter-backdrop');
+        if (!sidebar || !backdrop) return;
+        if (open) {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.classList.remove('hidden');
+        } else {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.classList.add('hidden');
+        }
+      }
+      </script>
     <script src="assets/js/basket.js"></script>
 <?php require __DIR__ . '/includes/footer.php'; ?>

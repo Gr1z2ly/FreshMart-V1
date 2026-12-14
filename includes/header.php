@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+$basketBtnClass = 'inline-flex items-center gap-1.5 rounded-full bg-surface-container-lowest text-primary px-3 py-1.5 text-label-md font-body transition-colors duration-state-change hover:bg-surface-container hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary';
+$basketCountCls = 'inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-primary-container text-on-primary text-label-md';
 /**
  * Shared WinMart-style Crimson Header + White Sub-header Bar.
  * Optional variables:
@@ -40,42 +42,42 @@ $flash = consume_flash();
           </span>
 
           <?php if ($useBasketDrawer): ?>
-            <button id="header-basket-btn" type="button" onclick="toggleBasketDrawer(true)" class="inline-flex items-center gap-gutter-xs text-on-primary hover:text-on-primary-container transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_shopping_cart</span>
-              <span class="font-body text-label-lg tabular-nums whitespace-nowrap flex items-center gap-gutter-xs">
+            <button id="header-basket-btn" type="button" onclick="toggleBasketDrawer(true)" class="<?= $basketBtnClass ?>">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">add_shopping_cart</span>
+              <span class="font-body text-label-lg tabular-nums whitespace-nowrap flex items-center gap-1">
                 <span class="sr-only lg:not-sr-only">Giỏ hàng (</span>
-                <span id="header-basket-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-surface-container-lowest text-primary-container text-label-md lg:min-w-0 lg:h-auto lg:px-0 lg:rounded-none lg:bg-transparent lg:text-on-primary lg:text-label-lg"><?= (int)$basketCount ?></span>
+                <span id="header-basket-count" class="<?= $basketCountCls ?>"><?= (int)$basketCount ?></span>
                 <span class="sr-only lg:not-sr-only">)</span>
               </span>
             </button>
           <?php else: ?>
-            <a href="basket.php" class="inline-flex items-center gap-gutter-xs text-on-primary hover:text-on-primary-container transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_shopping_cart</span>
-              <span class="font-body text-label-lg tabular-nums whitespace-nowrap flex items-center gap-gutter-xs">
+            <a href="basket.php" class="<?= $basketBtnClass ?>">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">add_shopping_cart</span>
+              <span class="font-body text-label-lg tabular-nums whitespace-nowrap flex items-center gap-1">
                 <span class="sr-only lg:not-sr-only">Giỏ hàng (</span>
-                <span id="header-basket-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-surface-container-lowest text-primary-container text-label-md lg:min-w-0 lg:h-auto lg:px-0 lg:rounded-none lg:bg-transparent lg:text-on-primary lg:text-label-lg"><?= (int)$basketCount ?></span>
+                <span id="header-basket-count" class="<?= $basketCountCls ?>"><?= (int)$basketCount ?></span>
                 <span class="sr-only lg:not-sr-only">)</span>
               </span>
             </a>
           <?php endif; ?>
 
           <?php if ($user): ?>
-            <div class="inline-flex items-center gap-gutter-sm">
-              <a href="orders.php" class="inline-flex items-center gap-gutter-xs text-on-primary hover:text-on-primary-container transition-colors duration-state-change" title="Xem đơn hàng">
-                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_circle</span>
-                <span class="font-body text-label-lg hidden lg:inline"><?= h($user['full_name']) ?></span>
+            <div class="inline-flex items-center gap-1.5">
+              <a href="orders.php" class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-lowest text-primary px-3 py-1.5 hover:bg-surface-container hover:text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary" title="Xem đơn hàng">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">account_circle</span>
+                <span class="font-body text-label-lg hidden lg:inline max-w-[120px] truncate"><?= h($user['full_name']) ?></span>
                 <?php if (is_admin()): ?>
-                  <span class="hidden lg:inline-block px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-body text-label-sm">Admin</span>
+                  <span class="hidden lg:inline-block px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-body text-label-sm">Admin</span>
                 <?php endif; ?>
               </a>
-              <a href="logout.php" aria-label="Đăng xuất" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-primary/40 hover:bg-primary text-on-primary text-label-md transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-[18px] lg:hidden" aria-hidden="true">logout</span>
+              <a href="logout.php" aria-label="Đăng xuất" class="inline-flex items-center gap-1.5 rounded-full bg-primary/25 ring-1 ring-white/30 hover:bg-primary text-on-primary text-label-md px-2.5 py-1.5 transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary">
+                <span class="material-symbols-outlined text-[17px] lg:hidden" aria-hidden="true">logout</span>
                 <span class="hidden lg:inline">Đăng xuất</span>
               </a>
             </div>
           <?php else: ?>
-            <a href="login.php" class="inline-flex items-center gap-gutter-xs text-on-primary hover:text-on-primary-container transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_circle</span>
+            <a href="login.php" class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-lowest text-primary px-3 py-1.5 text-label-md hover:bg-surface-container hover:text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-primary">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">account_circle</span>
               <span class="font-body text-label-lg">Thành viên</span>
             </a>
           <?php endif; ?>

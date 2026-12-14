@@ -93,14 +93,8 @@ Tỉ lệ là ước lượng, tính trên 18 hạng mục trong `PHAN_CONG.md` 
 | Nội dung | Ghi chú |
 |---|---|
 | Số buổi làm việc | 3 |
-| Việc đã xong | • ติ๊กถูก "☑ Đúng" ให้สมาชิก 4 คนใน `DONG_GOP.md`
-• ติ๊ก "☑ Đủ điều conditions demo" ใน `TESTING.md`
-• เพิ่มชื่อภาพนิ่ง 7 รายการลงใน `TESTING.md` (9.3-06, 9.3-09, 9.3-10, 9.3-11, 9.4-09, 9.4-10, 9.4-11)
-• แก้ชื่อไฟล์ภาพนิ่งจาก .png.png เป็น .png
-• ทดสอบติดตั้ง/รันระบบบน XAMPP สำเร็จ (11.1, 11.6): ฐานข้อมูล, 6 ตาราง, ข้อมูลตัวอย่าง, ทุกฟังก์ชัน |
-| Việc còn lại | • กรอก % đóng góp và chữ kýใน `DONG_GOP.md`
-• Navigator ตรวจ checklist ครั้งสุดท้ายให้ชี้ถึงไฟล์แต่ละข้อ
-• เตรียมพร้อมส่งมอบครบถ้วน |
+| Việc đã xong | Đánh dấu "☑ Đúng" cho 4 thành viên trong `DONG_GOP.md`; đánh dấu "☑ Đủ điều kiện demo" trong `TESTING.md`; bổ sung tên 7 ảnh chụp vào `TESTING.md` (9.3-06, 9.3-09, 9.3-10, 9.3-11, 9.4-09, 9.4-10, 9.4-11); đổi tên tệp ảnh từ .png.png thành .png; kiểm thử cài đặt và chạy hệ thống trên XAMPP thành công (11.1, 11.6): cơ sở dữ liệu, 6 bảng, dữ liệu mẫu và mọi chức năng |
+| Việc còn lại | Điền % đóng góp và chữ ký trong `DONG_GOP.md`; Navigator kiểm tra lần cuối checklist, mỗi mục phải trỏ tới một tệp; chuẩn bị đầy đủ để nộp bài |
 | Tỉ lệ hoàn thành | 95 % |
 | Vấn đề / rủi ro |  |
 | Kế hoạch tuần sau | Nộp bài ngày 16/12 |
