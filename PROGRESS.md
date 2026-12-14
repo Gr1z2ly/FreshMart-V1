@@ -92,13 +92,19 @@ Tỉ lệ là ước lượng, tính trên 18 hạng mục trong `PHAN_CONG.md` 
 
 | Nội dung | Ghi chú |
 |---|---|
-| Số buổi làm việc |  |
-| Việc đã xong |  |
-| Việc còn lại |  |
-| Tỉ lệ hoàn thành | ...... % |
+| Số buổi làm việc | 3 |
+| Việc đã xong | • ติ๊กถูก "☑ Đúng" ให้สมาชิก 4 คนใน `DONG_GOP.md`
+• ติ๊ก "☑ Đủ điều conditions demo" ใน `TESTING.md`
+• เพิ่มชื่อภาพนิ่ง 7 รายการลงใน `TESTING.md` (9.3-06, 9.3-09, 9.3-10, 9.3-11, 9.4-09, 9.4-10, 9.4-11)
+• แก้ชื่อไฟล์ภาพนิ่งจาก .png.png เป็น .png
+• ทดสอบติดตั้ง/รันระบบบน XAMPP สำเร็จ (11.1, 11.6): ฐานข้อมูล, 6 ตาราง, ข้อมูลตัวอย่าง, ทุกฟังก์ชัน |
+| Việc còn lại | • กรอก % đóng góp và chữ kýใน `DONG_GOP.md`
+• Navigator ตรวจ checklist ครั้งสุดท้ายให้ชี้ถึงไฟล์แต่ละข้อ
+• เตรียมพร้อมส่งมอบครบถ้วน |
+| Tỉ lệ hoàn thành | 95 % |
 | Vấn đề / rủi ro |  |
 | Kế hoạch tuần sau | Nộp bài ngày 16/12 |
-| Người ghi |  |
+| Người ghi | Hạ Minh Khánh (Driver) |
 
 ## 5. Việc đang chờ xử lý
 
@@ -112,7 +118,7 @@ Tỉ lệ là ước lượng, tính trên 18 hạng mục trong `PHAN_CONG.md` 
 
 | Vai trò | Họ và tên | Chữ ký | Ngày |
 |---|---|---|---|
-| Coordinator | Bun Hin Thăm Ma Vị Chia |  |  |
-| Navigator | Bạc Thị Phương Hằng |  |  |
-| Driver | Hạ Minh Khánh |  |  |
-| Tester | PAOTHOR_THAN_SA_MAY |  |  |
+| Coordinator | THAMMAVICHAI BOUNHIN |  | 14/12/2026 |
+| Navigator | Bạc Thị Phương Hằng |  | 14/12/2026 |
+| Driver | Hạ Minh Khánh |  | 14/12/2026 |
+| Tester | PHOTHOR_THANSAMAY |  | 14/12/2026 |

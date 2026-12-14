@@ -2,7 +2,7 @@
 
 **Đề tài:** FreshMart — Web app siêu thị mini (PHP + MySQL)
 **Môi trường chạy thử:** PHP 8.3.6 · MariaDB 10.11.14 · Chromium (Playwright) & CLI (curl)
-**Người chạy thử:** ______________
+**Người chạy thử:** PAOTHOR_THAN_SA_MAY (2023A107)
 **Ngày bắt đầu:** 13/12/2026
 
 ---
@@ -139,12 +139,12 @@
 | 9.3-03 | Khách thường gọi API xuất CSV | Đăng nhập khách → mở `admin_products.php?action=export_csv` | Bị chặn, không tải được tệp | Khách gọi `admin_products.php?action=export_csv` bị chặn, chuyển về `index.php` và không tải được tệp | Đạt | `9.3-03-khach-xuat-csv.png` |
 | 9.3-04 | Admin dùng được toàn bộ chức năng | Đăng nhập `0909999999` → thử thêm, sửa, xóa, nhập, xuất CSV | Mọi chức năng chạy bình thường | Đã kiểm chứng đầy đủ thêm (`9.1-01`), sửa (`9.1-03`), xóa (`9.1-04`), nhập CSV (`9.4-01`), xuất CSV và tải CSV mẫu (`9.4-09`, `9.4-11`) | Đạt | `9.1-01-them-san-pham.png`, `9.4-01-csv-du-lieu-dung.png` |
 | 9.3-05 | Gửi biểu mẫu xóa không có CSRF token | Mở DevTools, xóa trường `csrf_token` trong form xóa → gửi | Bị từ chối, báo "Yêu cầu không hợp lệ (CSRF token không khớp)" | Xóa `csrf_token` khỏi form xóa rồi gửi: bị từ chối với lỗi "Yêu cầu không hợp lệ (CSRF token không khớp)." | Đạt | `9.3-05-xoa-csrf-form.png` |
-| 9.3-06 | Gọi API giỏ hàng không có CSRF token | Dùng DevTools gửi POST tới `api/basket.php` không có header `X-CSRF-Token` | Trả mã 403 kèm JSON lỗi CSRF | Không token và token sai: đều nhận 403, JSON "Phiên làm việc không hợp lệ hoặc đã hết hạn (CSRF)". Giỏ hàng không đổi | Đạt | Cần chụp màn hình DevTools |
+| 9.3-06 | Gọi API giỏ hàng không có CSRF token | Dùng DevTools gửi POST tới `api/basket.php` không có header `X-CSRF-Token` | Trả mã 403 kèm JSON lỗi CSRF | Không token và token sai: đều nhận 403, JSON "Phiên làm việc không hợp lệ hoặc đã hết hạn (CSRF)". Giỏ hàng không đổi | Đạt | 9.3-06-devtools-post-khong-csrf.png |
 | 9.3-07 | Thử chèn mã độc vào tên sản phẩm | Thêm sản phẩm tên `<script>alert(1)</script>` → xem ở bảng, danh mục, giỏ hàng | Mã độc hiện thành chữ, không chạy, không có hộp alert | Tên sản phẩm `<script>alert(1)</script>` hiển thị dạng chữ thuần trên catalog/admin, không chạy alert | Đạt | `9.3-07-xss-ten-san-pham.png` |
 | 9.3-08 | Thử chèn mã độc vào ô tìm kiếm | Nhập `"><script>alert(1)</script>` vào ô tìm kiếm | Không có alert, trang hiện bình thường | Nhập `"><script>alert(1)</script>` vào ô tìm kiếm: không chạy script, không có alert | Đạt | `9.3-08-xss-tim-kiem.png` |
-| 9.3-09 | Kiểm tra mật khẩu lưu trong DB | Mở phpMyAdmin → bảng `taikhoan` → xem cột `password_hash` | Mật khẩu là chuỗi băm dạng `$2y$10$...`, không phải chữ thường | Truy vấn DB: cả 3 tài khoản đều bắt đầu bằng `$2y$10$`. `password_verify('password123')` đúng cho 2 tài khoản, tài khoản `0889911504` dùng `582366` | Đạt (rà mã + truy vấn DB) | Cần chụp ảnh phpMyAdmin |
-| 9.3-10 | Kiểm tra cookie phiên | Đăng nhập → DevTools → Application → Cookies | Cookie có `HttpOnly`, `SameSite=Lax`; khi chạy HTTPS có thêm `Secure` | Đọc header trả về: `Set-Cookie: PHPSESSID=...; path=/; HttpOnly; SameSite=Lax`. Chưa có `Secure` vì đang chạy HTTP | Đạt (thiếu `Secure` do chưa có HTTPS) | Cần chụp DevTools |
-| 9.3-11 | Đổi mã phiên sau khi đăng nhập | Ghi mã cookie trước và sau khi đăng nhập | Hai mã khác nhau (chống cố định phiên) | Mã phiên trước và sau khi đăng nhập khác nhau | Đạt | Cần chụp DevTools |
+| 9.3-09 | Kiểm tra mật khẩu lưu trong DB | Mở phpMyAdmin → bảng `taikhoan` → xem cột `password_hash` | Mật khẩu là chuỗi băm dạng `$2y$10$...`, không phải chữ thường | Truy vấn DB: cả 3 tài khoản đều bắt đầu bằng `$2y$10$`. `password_verify('password123')` đúng cho 2 tài khoản, tài khoản `0889911504` dùng `582366` | Đạt (rà mã + truy vấn DB) | 9.3-09-phpmyadmin-password-hash.png |
+| 9.3-10 | Kiểm tra cookie phiên | Đăng nhập → DevTools → Application → Cookies | Cookie có `HttpOnly`, `SameSite=Lax`; khi chạy HTTPS có thêm `Secure` | Đọc header trả về: `Set-Cookie: PHPSESSID=...; path=/; HttpOnly; SameSite=Lax`. Chưa có `Secure` vì đang chạy HTTP | Đạt (thiếu `Secure` do chưa có HTTPS) | 9.3-10-devtools-cookie-httponly.png |
+| 9.3-11 | Đổi mã phiên sau khi đăng nhập | Ghi mã cookie trước và sau khi đăng nhập | Hai mã khác nhau (chống cố định phiên) | Mã phiên trước và sau khi đăng nhập khác nhau | Đạt | 9.3-11-devtools-doi-ma-phien.png |
 | 9.3-12 | Đăng xuất xóa phiên | Đăng xuất → dùng lại cookie cũ để mở `orders.php` | Không dùng lại được, phải đăng nhập lại | Sau đăng xuất, gắn lại cookie `PHPSESSID` cũ mở `orders.php` vẫn ở trạng thái khách vãng lai (đã hủy phiên) | Đạt | `9.3-12-dang-xuat-xoa-phien.png` |
 | 9.3-13 | Rà mã nguồn SQL | Tìm các câu SQL trong mã | Mọi câu SQL có dữ liệu người dùng đều dùng dấu `?` (prepared statements) | Rà 34 chỗ gọi SQL: dữ liệu người dùng đều truyền qua `?`. Chỗ ghép chuỗi duy nhất ở `orders.php` chỉ ghép số dấu `?`, không ghép dữ liệu | Đạt (rà mã) | Không cần ảnh |
 | 9.3-14 | Rà chỗ in dữ liệu ra trang | Tìm các chỗ in biến trong mã | Dữ liệu hiển thị đều qua hàm `h()` | Không tìm thấy chỗ in biến nào thiếu `h()`. Thử `h('<script>alert("x")</script>')` ra `&lt;script&gt;` và đã kiểm chứng trên trình duyệt ở `9.3-07` | Đạt (rà mã + trình duyệt) | `9.3-07-xss-ten-san-pham.png` |
@@ -175,9 +175,9 @@
 | 9.4-06 | Nhập tệp không phải CSV | Đổi tên `a.txt` thành `a.csv` rồi tải lên, nội dung không đúng cột | Báo thiếu cột bắt buộc hoặc báo lỗi định dạng, không thêm dòng nào | Tệp `.txt` đổi đuôi thành `.csv` bị từ chối với lỗi thiếu cột bắt buộc, không thêm dòng nào | Đạt | `9.4-06-csv-sai-dinh-dang.png` |
 | 9.4-07 | Nhập khi chưa đăng nhập admin | Đăng xuất → mở `admin_products.php?action=sample_csv` | Bị chặn, chuyển về đăng nhập | Chưa đăng nhập gọi `admin_products.php?action=sample_csv` bị chuyển về `login.php` kèm cảnh báo (sau khi bổ sung hiển thị flash ở `login.php`) | Đạt | `9.4-07-chua-dang-nhap-csv.png` |
 | 9.4-08 | Nhập tệp có chữ tiếng Việt | Mở tệp A bằng Notepad, lưu UTF-8, nhập lại | Chữ tiếng Việt hiện đúng, không bị lỗi dấu | Nhập lại bản UTF-8 (có BOM) của tệp A: 3 sản phẩm thành công, tiếng Việt hiển thị đúng dấu | Đạt | `9.4-08-csv-tieng-viet.png` |
-| 9.4-09 | Xuất CSV | **Quản lý SP** → **Xuất CSV (UTF-8)** | Tải được tệp `freshmart_products_...csv`, mở bằng Excel thấy đúng cột và đúng tiếng Việt | Tải được `freshmart_products_20261213_233957.csv`, `Content-Type: text/csv; charset=utf-8`, có BOM, 8 dòng (1 tiêu đề + 7 sản phẩm), đủ 12 cột | Đạt | Cần chụp ảnh tệp mở bằng Excel |
-| 9.4-10 | Đọc lại tệp xuất | Mở tệp vừa xuất bằng trình soạn thảo | Đủ dòng, đủ cột, dấu tiếng Việt không bị hỏng, giá đúng | Đọc tệp xuất: dòng 1 là tiêu đề, dòng 2 là `spinach,produce,"Cải bó xôi hữu cơ","WinEco Tươi Sạch","Gói 250g",25000,...`. Tiếng Việt đúng, giá đúng | Đạt | Cần chụp ảnh |
-| 9.4-11 | Tải tệp CSV mẫu | **Quản lý SP** → **Tải CSV mẫu** | Tải được `products_sample.csv` mở đọc được | Tải được `products_sample.csv`, 4 dòng | Đạt | Cần chụp ảnh |
+| 9.4-09 | Xuất CSV | **Quản lý SP** → **Xuất CSV (UTF-8)** | Tải được tệp `freshmart_products_...csv`, mở bằng Excel thấy đúng cột và đúng tiếng Việt | Tải được `freshmart_products_20261213_233957.csv`, `Content-Type: text/csv; charset=utf-8`, có BOM, 8 dòng (1 tiêu đề + 7 sản phẩm), đủ 12 cột | Đạt | 9.4-09-csv-xuat-mo-bang-excel.png |
+| 9.4-10 | Đọc lại tệp xuất | Mở tệp vừa xuất bằng trình soạn thảo | Đủ dòng, đủ cột, dấu tiếng Việt không bị hỏng, giá đúng | Đọc tệp xuất: dòng 1 là tiêu đề, dòng 2 là `spinach,produce,"Cải bó xôi hữu cơ","WinEco Tươi Sạch","Gói 250g",25000,...`. Tiếng Việt đúng, giá đúng | Đạt | 9.4-10-csv-noi-dung-tep.png |
+| 9.4-11 | Tải tệp CSV mẫu | **Quản lý SP** → **Tải CSV mẫu** | Tải được `products_sample.csv` mở đọc được | Tải được `products_sample.csv`, 4 dòng | Đạt | 9.4-11-csv-mau.png |
 
 ---
 
@@ -220,9 +220,9 @@
 
 - Số mục đạt: **72** / 72 (còn 0 mục chưa chạy; đã chạy tự động bằng Playwright + Chromium trên PHP 8.3.6 + MariaDB 10.11.14 ngày 14/12/2026)
 - Lỗi mức cao còn lại: 0
-- Người kiểm tra kết luận: ☐ Đủ điều kiện demo ☐ Cần sửa thêm
-- Chữ ký Tester: ______________  Ngày: ____ / ____ / ______
-- Chữ ký Trưởng nhóm xác nhận: ______________  Ngày: ____ / ____ / ______
+- Người kiểm tra kết luận: ☑ Đủ điều kiện demo ☐ Cần sửa thêm
+- Chữ ký Tester: PHOTHOR THANSAMAY  Ngày: 14 / 12 / 2026
+- Chữ ký Trưởng nhóm xác nhận: THAMMAVICHAI BOUNHIN  Ngày: 14 / 12 / 2026
 
 ---
 

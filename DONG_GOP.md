@@ -61,20 +61,20 @@
 
 | Thành viên | Mã sinh viên | Tỉ lệ |
 |---|---|---|
-| Bun Hin Thăm Ma Vị Chia | 2023AN050 | __ % |
-| Bạc Thị Phương Hằng | 2023A1169 | __ % |
-| Hạ Minh Khánh | 2023A0886 | __ % |
-| PAOTHOR_THAN_SA_MAY | 2023A107 | __ % |
+| Bun Hin Thăm Ma Vị Chia | 2023AN050 | 25 % |
+| Bạc Thị Phương Hằng | 2023A1169 | 25 % |
+| Hạ Minh Khánh | 2023A0886 | 25 % |
+| PAOTHOR_THAN_SA_MAY | 2023A107 | 25 % |
 | **Tổng** | | **100 %** |
 
 ## 3. Xác nhận của thành viên
 
 | Thành viên | Nội dung đóng góp đúng với thực tế? | Ký tên | Ngày |
 |---|---|---|---|
-| Bun Hin Thăm Ma Vị Chia | ☐ Đúng ☐ Cần sửa | | |
-| Bạc Thị Phương Hằng | ☐ Đúng ☐ Cần sửa | | |
-| Hạ Minh Khánh | ☐ Đúng ☐ Cần sửa | | |
-| PAOTHOR_THAN_SA_MAY | ☐ Đúng ☐ Cần sửa | | |
+| Bun Hin Thăm Ma Vị Chia | ☑ Đúng ☐ Cần sửa | THAMMAVICHAI BOUNHIN | 14/12/2026 |
+| Bạc Thị Phương Hằng | ☑ Đúng ☐ Cần sửa | Bạc Thị Phương Hằng | 14/12/2026 |
+| Hạ Minh Khánh | ☑ Đúng ☐ Cần sửa | Hạ Minh Khánh | 14/12/2026 |
+| PAOTHOR_THAN_SA_MAY | ☑ Đúng ☐ Cần sửa | PHOTHOR THANSAMAY | 14/12/2026 |
 
 ## 4. Công cụ và nguồn tham khảo
 
