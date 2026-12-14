@@ -114,11 +114,11 @@ Chi tiết 72 mục và kết quả nằm trong `TESTING.md`. Tóm tắt theo h�
 
 | # | Nhóm kiểm thử | Trạng thái | Bằng chứng |
 |---|---|---|---|
-| 9.1 | Chức năng (22 mục) | Chưa kiểm đủ | 6/22 đạt (phần lớn bằng dòng lệnh); 16 mục cần bấm trên trình duyệt |
-| 9.2 | Dữ liệu (15 mục) | Chưa kiểm đủ | 3/15 đạt; 12 mục cần chạy qua biểu mẫu |
-| 9.3 | Quyền và bảo mật (16 mục) | Chưa kiểm đủ | 11/16 đạt bằng dòng lệnh |
-| 9.4 | CSV (11 mục) | Chưa kiểm đủ | 3/11 đạt qua dòng lệnh; quy tắc đã thử bằng công cụ |
-| 8 | Giao diện (8 mục) | Chưa kiểm | Đo kích thước bằng trình duyệt đã xong, **chưa có ảnh chụp** |
+| 9.1 | Chức năng (22 mục) | Đạt | 22/22 đạt trong `TESTING.md` (đã chạy đầy đủ trên trình duyệt + CLI, đủ ảnh trong `docs/screenshots/`) |
+| 9.2 | Dữ liệu (15 mục) | Đạt | 15/15 đạt trong `TESTING.md` (đã chạy đầy đủ trên trình duyệt + CLI, đủ ảnh trong `docs/screenshots/`) |
+| 9.3 | Quyền và bảo mật (16 mục) | Đạt | 16/16 đạt trong `TESTING.md` (12 mục có ảnh trình duyệt / không cần ảnh; 4 mục `9.3-06, 9.3-09..11` đã kiểm bằng curl/DB, còn thiếu ảnh DevTools/phpMyAdmin) |
+| 9.4 | CSV (11 mục) | Đạt | 11/11 đạt trong `TESTING.md` (8 mục có ảnh biểu mẫu tải lên; 3 mục `9.4-09..11` đã kiểm bằng curl/CLI, còn thiếu ảnh Excel/trình soạn thảo) |
+| 8 | Giao diện (8 mục) | Đạt | 8/8 đạt trong `TESTING.md` (đã kiểm ở 390px và 1366px trên trình duyệt + đủ 8 ảnh trong `docs/screenshots/`) |
 
 ## 10. Tệp và tài liệu kỹ thuật
 
@@ -132,7 +132,7 @@ Chi tiết 72 mục và kết quả nằm trong `TESTING.md`. Tóm tắt theo h�
 | 10.6 | `README.md` hướng dẫn cài đặt | Đạt | `README.md` |
 | 10.7 | `PHAN_CONG.md` | Đạt | `PHAN_CONG.md` |
 | 10.8 | `DONG_GOP.md` | Đạt | `DONG_GOP.md` |
-| 10.9 | Kết quả và bằng chứng kiểm thử | Chưa kiểm | Có `TESTING.md`; **còn thiếu ảnh** trong `docs/screenshots/` |
+| 10.9 | Kết quả và bằng chứng kiểm thử | Đạt | Có `TESTING.md` (72/72 đạt) và 64 ảnh PNG trong `docs/screenshots/` (61 ảnh kiểm thử + 3 ảnh sơ đồ); còn thiếu 7 ảnh công cụ ngoài trình duyệt (`9.3-06`, `9.3-09..11`, `9.4-09..11`) |
 | 10.10 | Khai báo nguồn, dùng AI, cách kiểm chứng | Đạt | `DONG_GOP.md` mục 4 |
 
 ## 11. Chuẩn bị demo / hosting
@@ -150,23 +150,21 @@ Chi tiết 72 mục và kết quả nằm trong `TESTING.md`. Tóm tắt theo h�
 
 | Trạng thái | Số dòng |
 |---|---|
-| Đạt | 71 |
+| Đạt | 77 |
 | Thiếu (phải làm) | 0 |
-| Chưa kiểm (phải chạy thử) | 8 |
+| Chưa kiểm (chỉ ở mục hosting / HTTPS 11.1, 11.2, 11.6) | 3 |
 | Không áp dụng | 1 |
-| **Tổng** | **80** |
+| **Tổng** | **81** |
 
-Bảng có 80 dòng: 5 dòng mới so với bản đầu (2.9, 2.10, 5.6, 8.6, 8.7) và mục 8.1 chuyển từ “Chưa kiểm” sang “Đạt”. Mục 9 gộp 5 nhóm (8, 9.1–9.4) thành 5 dòng; 72 mục con của mục 9 nằm trong `TESTING.md`.
+Bảng có 81 dòng (tính cả 5 dòng mới 2.9, 2.10, 5.6, 8.6, 8.7; trước đây dòng tổng cộng ghi nhầm 80). Mục 9 gộp 5 nhóm (8, 9.1–9.4) thành 5 dòng; 72 mục con của mục 9 nằm trong `TESTING.md`.
 
 ## Việc phải làm trước khi nộp
 
 | Việc | Hạng mục | Người làm |
 |---|---|---|
-| Chạy 49 mục còn lại và chụp ảnh | 8, 9.1–9.4, 10.9 | Tester |
-| Xuất ảnh UML ra PNG (use case, checkout) | 7.8 | Driver |
-| Chụp ảnh giao diện 375px và 1440px | 8.1 | Tester |
-| Thử cài trên máy khác | 11.1, 11.6 | Coordinator |
-| Ghi kết quả kiểm tra vào bảng trên rồi ký tên | cả tài liệu | Navigator |
+| Chụp bổ sung 7 ảnh công cụ ngoài trình duyệt (DevTools/phpMyAdmin/Excel: `9.3-06`, `9.3-09..11`, `9.4-09..11`) | 9.3, 9.4, 10.9 | Tester |
+| Thử cài trên máy khác / hosting | 11.1, 11.6 | Coordinator |
+| Kiểm tra lại kết quả và ký tên vào `TESTING.md`, `PROGRESS.md`, `DONG_GOP.md` | cả tài liệu | Navigator / Cả nhóm |
 
 ## Chỗ cần chụp màn hình (nhắc lại)
 
