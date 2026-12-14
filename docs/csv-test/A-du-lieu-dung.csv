@@ -1,0 +1,4 @@
+slug,category_slug,name,brand,unit,price,old_price,badge,badge_type,image_url,is_featured,stock_qty
+orange-ninh-thuan,produce,Cam sành Ninh Thuận,WinEco Tươi Sạch,Túi 1kg,35000,42000,Tươi hôm nay,success,assets/images/promo-coffee.png,1,50
+beef-tenderloin,meat,Thịt thăn bò Úc,MeatDeli Thịt Mát,Khay 300g,125000,145000,-14%,warning,assets/images/promo-coffee.png,0,40
+yogurt-vinamilk,dairy,Sữa chua ít đường,WinMart Dairy,Lốc 4 hộp,28000,,Thiết yếu,success,assets/images/promo-coffee.png,0,90

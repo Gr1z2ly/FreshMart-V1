@@ -1,0 +1,4 @@
+slug,category_slug,name,brand,unit,price,old_price,badge,badge_type,image_url,is_featured,stock_qty
+banh-mi-sai-gia,pantry,Bánh mì gối sai giá,Orion,Gói 10 lát,abc,,,success,assets/images/promo-coffee.png,0,20
+thieu-ten,pantry,,Vinamilk,Hộp 180ml,9000,,,success,assets/images/promo-coffee.png,0,30
+nuoc-mam-nam-ngu,pantry,Nước mắm Nam Ngư,Chinsu,Chai 500ml,32000,,Thiết yếu,success,assets/images/promo-coffee.png,0,12

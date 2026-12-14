@@ -1,0 +1,4 @@
+slug,category_slug,name,brand,unit,price,old_price,badge,badge_type,image_url,is_featured,stock_qty
+sua-tuoi-100,dairy,Sữa tươi 100% nguyên chất,Vinamilk,Lốc 4 hộp,32000,,,success,assets/images/promo-coffee.png,0,25
+sua-tuoi-100,dairy,Sữa tươi trùng tên,Vinamilk,Lốc 4 hộp,34000,,,success,assets/images/promo-coffee.png,0,25
+spinach,produce,Cải bó xôi trùng mã,WinEco,Gói 250g,25000,,,success,assets/images/promo-coffee.png,0,10
