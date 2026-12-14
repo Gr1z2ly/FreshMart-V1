@@ -1,9 +1,9 @@
 # KẾT QUẢ KIỂM THỬ HỆ THỐNG
 
 **Đề tài:** FreshMart — Web app siêu thị mini (PHP + MySQL)
-**Môi trường chạy thử:** XAMPP trên Windows · PHP 8 · MySQL/MariaDB · Trình duyệt __________
+**Môi trường chạy thử:** PHP 8.3.6 · MariaDB 10.11.14 · Chromium (Playwright) & CLI (curl)
 **Người chạy thử:** ______________
-**Ngày bắt đầu:** ____ / ____ / ______
+**Ngày bắt đầu:** 13/12/2026
 
 ---
 
@@ -20,9 +20,9 @@
 
 ---
 
-## 0. Thứ tự chạy thử cho Tester (49 mục còn lại)
+## 0. Thứ tự chạy thử 5 lượt (đã hoàn tất 49/49 mục còn lại)
 
-Chạy theo 5 lượt dưới đây. Mỗi lượt mở **một trang** rồi làm hết các mục trong lượt, như vậy đỡ phải đăng nhập và chuyển trang nhiều lần.
+Đã hoàn thành cả 5 lượt kiểm thử trên trình duyệt Chromium (Playwright) ngày 14/12/2026 và khôi phục lại `database.sql` sau khi chạy xong.
 
 | Lượt | Mở trang | Mục cần chạy | Cần có trước |
 |---|---|---|---|
@@ -90,16 +90,16 @@ Chạy theo 5 lượt dưới đây. Mỗi lượt mở **một trang** rồi l�
 | 9.1-05 | Xóa sản phẩm đã có trong đơn hàng | Đặt hàng 1 sản phẩm → vào admin xóa sản phẩm đó | Hệ thống báo không thể xóa vì đã có trong lịch sử đơn hàng, sản phẩm vẫn còn | Xóa `ca-rot-500g` đã nằm trong đơn bị chặn: "Không thể xóa sản phẩm này vì đã có trong lịch sử đơn hàng." | Đạt | `9.1-05-chan-xoa-san-pham-trong-don.png` |
 | 9.1-06 | Tìm kiếm / lọc sản phẩm | `catalog.php` → gõ từ khóa → chọn danh mục → chọn sắp xếp theo giá | Danh sách đúng theo từ khóa, danh mục và thứ tự giá | Lọc danh mục `produce` + sắp xếp `price-asc` trả về 3 sản phẩm tăng dần (`25000 <= 52000 <= 89000`) | Đạt | `9.1-06-tim-kiem-loc-catalog.png` |
 | 9.1-07 | Tìm kiếm trong trang quản trị | **Quản lý SP** → gõ từ khóa, chọn danh mục → **Lọc** | Bảng chỉ hiện dòng khớp; bấm **Đặt lại** thì hiện lại tất cả | Lọc `test-sp-01` còn 1 dòng; bấm Đặt lại hiển thị lại đủ 8 sản phẩm | Đạt | `9.1-07-tim-kiem-quan-tri.png` |
-| 9.1-08 | Đăng nhập đúng | `login.php` → nhập `0901234567` / `password123` | Vào trang chủ, header hiện tên người dùng | Gửi biểu mẫu đăng nhập: nhận 302 → `index.php`; trang chủ có tên "Nguyễn Văn An" | Đạt | Cần chụp lại trên trình duyệt |
+| 9.1-08 | Đăng nhập đúng | `login.php` → nhập `0901234567` / `password123` | Vào trang chủ, header hiện tên người dùng | Đăng nhập `0901234567` thành công, chuyển về `index.php`, header hiện "Nguyễn Văn An" và thông báo chào mừng | Đạt | `9.1-08-dang-nhap-thanh-cong.png` |
 | 9.1-09 | Đăng nhập sai | `login.php` → nhập đúng số điện thoại, sai mật khẩu | Báo "Số điện thoại hoặc mật khẩu không đúng", không đăng nhập được | Hiện thông báo "Số điện thoại hoặc mật khẩu không đúng.", không đăng nhập được | Đạt | `9.1-09-dang-nhap-sai.png` |
-| 9.1-10 | Đăng xuất | Đang đăng nhập → bấm **Đăng xuất** | Về trang chủ, header hiện **Thành viên**, bấm Back không vào lại được | `logout.php` trả 302 → `index.php`; mã phiên cũ không dùng lại được | Đạt | Cần chụp lại trên trình duyệt |
+| 9.1-10 | Đăng xuất | Đang đăng nhập → bấm **Đăng xuất** | Về trang chủ, header hiện **Thành viên**, bấm Back không vào lại được | Bấm Đăng xuất về `index.php`, header trở lại "Thành viên" và hiện "Bạn đã đăng xuất." | Đạt | `9.1-10-dang-xuat.png` |
 | 9.1-11 | Đăng ký thành viên | `register.php` → nhập đủ trường → **Tiếp tục** | Tạo tài khoản mới, tự đăng nhập, có thông báo nhận 50 điểm | Đăng ký mới `0987654321` thành công, tự đăng nhập, hiện 50 điểm thưởng WinX & tên trên header | Đạt | `9.1-11-dang-ky-thanh-vien.png` |
-| 9.1-12 | AJAX thêm vào giỏ | Ở trang chủ bấm **Thêm vào giỏ** | Số trên header tăng ngay, trang không tải lại, khung giỏ trượt cập nhật | Gọi `api/basket.php` với `action=set`, slug `spinach`, qty `2`: trả `ok:true`, `total_count=2`, `subtotal=50000` | Đạt (gọi API trực tiếp) | Cần chụp lại trên trình duyệt |
-| 9.1-13 | AJAX tăng / giảm số lượng | Bấm nút **+** / **−** trên thẻ sản phẩm | Số lượng và tạm tính đổi ngay, không tải lại trang | Đặt qty `-5`: giỏ về 0, không ra số âm. Đặt qty `999` khi tồn 120: hệ thống giới hạn còn `120` | Đạt (gọi API trực tiếp) | Cần chụp lại trên trình duyệt |
-| 9.1-14 | AJAX lỗi | Mở DevTools → chặn hoặc sửa request tới `api/basket.php` | Có thông báo lỗi cho người dùng, giao diện không bị treo | Gửi token CSRF sai: nhận 403 kèm JSON lỗi. Gửi `action` lạ: nhận 400 "Unknown action". Gọi bằng GET: nhận 405 | Đạt | JSON xem bằng công cụ, chưa xem hộp thoại trên màn hình |
+| 9.1-12 | AJAX thêm vào giỏ | Ở trang chủ bấm **Thêm vào giỏ** | Số trên header tăng ngay, trang không tải lại, khung giỏ trượt cập nhật | Bấm "Thêm vào giỏ" cho `spinach` trên trang chủ: số giỏ trên header tăng lên 1 không tải lại trang, khung giỏ trượt hiện `25.000₫` | Đạt | `9.1-12-ajax-them-gio-hang.png` |
+| 9.1-13 | AJAX tăng / giảm số lượng | Bấm nút **+** / **−** trên thẻ sản phẩm | Số lượng và tạm tính đổi ngay, không tải lại trang | Bấm `+` / `−` trên thẻ sản phẩm: số lượng đổi `1 → 3 → 2` (tạm tính `50.000₫`) ngay lập tức không tải lại trang | Đạt | `9.1-13-ajax-tang-giam-so-luong.png` |
+| 9.1-14 | AJAX lỗi | Mở DevTools → chặn hoặc sửa request tới `api/basket.php` | Có thông báo lỗi cho người dùng, giao diện không bị treo | Giả lập lỗi CSRF trên `basket.php` và bấm `+`: API trả 403, trình duyệt hiện hộp thoại lỗi CSRF và giao diện không bị treo | Đạt | `9.1-14-ajax-loi.png` |
 | 9.1-15 | Đặt hàng (checkout) | Thêm 2 sản phẩm → `basket.php` → nhập tên, số điện thoại → đặt hàng | Có mã đơn, chuyển sang `orders.php`, giỏ hàng trống, tồn kho giảm | Đặt hàng thành công mã `NM26121483E160`, giỏ hàng về 0, tồn kho giảm (`ca-rot` 50→47, `spinach` 120→119) | Đạt | `9.1-15-dat-hang-thanh-cong.png` |
 | 9.1-16 | Xem lịch sử đơn hàng | Đăng nhập khách → `orders.php` | Thấy đơn vừa đặt, đúng sản phẩm và tổng tiền | `orders.php` của khách hiện đơn `NM26121483E160` đúng món, số lượng và tổng 100.000₫ | Đạt | `9.1-16-lich-su-don-hang.png` |
-| 9.1-17 | Áp dụng voucher | Giỏ hàng có đơn từ 150.000₫ → nhập `FRESH20K` → áp dụng | Tổng tiền giảm 20.000₫, hiện dòng giảm giá | Đơn 3.000.000₫: `voucher_discount=20000`, `total=2980000`, không còn ghi chú | Đạt (gọi API trực tiếp) | Cần chụp lại trên trình duyệt |
+| 9.1-17 | Áp dụng voucher | Giỏ hàng có đơn từ 150.000₫ → nhập `FRESH20K` → áp dụng | Tổng tiền giảm 20.000₫, hiện dòng giảm giá | Đơn `208.000₫` áp `FRESH20K`: hiện dòng Giảm giá Voucher `-20.000₫`, tổng còn `208.000₫` (gồm `20.000₫` phí giao) | Đạt | `9.1-17-ap-dung-voucher-fresh20k.png` |
 | 9.1-18 | Đổi trạng thái đơn hàng | Đăng nhập admin → `orders.php` → chọn **Đang đóng gói** → **Cập nhật trạng thái** | Có thông báo đổi trạng thái, nhãn trạng thái trên thẻ đổi, DB đổi theo | Đổi trạng thái sang "Đang đóng gói" thành công, nhãn trên thẻ cập nhật đúng | Đạt | `9.1-18-doi-trang-thai-don.png` |
 | 9.1-19 | Đặt lại đúng trạng thái đang có | Ở cùng đơn, chọn lại đúng trạng thái hiện tại → **Cập nhật trạng thái** | Báo "Đơn #… đang ở trạng thái …", không đổi gì | Chọn lại đúng trạng thái "Đang đóng gói" báo lỗi nhẹ, không thay đổi dữ liệu | Đạt | `9.1-19-dat-lai-cung-trang-thai.png` |
 | 9.1-20 | Hủy đơn: hoàn kho, trừ điểm | Ghi lại tồn kho và điểm WinX → chọn **Đã hủy** → **Cập nhật trạng thái** → xem lại kho và điểm | Tồn kho tăng đúng số lượng đã mua; điểm giảm (tổng đơn ÷ 1.000); thông báo có "Đã hoàn lại tồn kho … điểm WinX" | Hủy đơn: tồn kho `ca-rot` 47→50 (+3), điểm WinX 350→250 (-100) | Đạt | `9.1-20-huy-don-hoan-kho.png` |
@@ -120,8 +120,8 @@ Chạy theo 5 lượt dưới đây. Mỗi lượt mở **một trang** rồi l�
 | 9.2-06 | Trùng số điện thoại khi đăng ký | Đăng ký với số `0901234567` | Báo số điện thoại đã được đăng ký | Đăng ký số `0901234567` báo "Số điện thoại này đã được đăng ký. Vui lòng đăng nhập." | Đạt | `9.2-06-trung-sdt-dang-ky.png` |
 | 9.2-07 | Mật khẩu ngắn | Đăng ký với mật khẩu `123` | Báo mật khẩu phải có ít nhất 6 ký tự | Server chặn mật khẩu `123` (bypass `minlength`), báo "Mật khẩu phải có ít nhất 6 ký tự." | Đạt | `9.2-07-mat-khau-ngan.png` |
 | 9.2-08 | Số lượng tồn kho sai | Nhập tồn kho `abc` hoặc `-1` | Báo tồn kho phải là số nguyên >= 0 | Nhập tồn kho `-1` (`novalidate`): server báo "Số lượng tồn kho phải là số nguyên >= 0." | Đạt | `9.2-08-ton-kho-sai.png` |
-| 9.2-09 | Voucher không tồn tại | Nhập mã `KHONGCO123` ở giỏ hàng | Báo "Mã giảm giá không tồn tại" | Nhận 400 kèm `Mã giảm giá không tồn tại.` | Đạt | Cần chụp lại trên trình duyệt |
-| 9.2-10 | Voucher chưa đủ điều kiện | Đơn dưới 150.000₫ → nhập `FRESH20K` | Có ghi chú đơn tối thiểu 150.000₫, không trừ tiền | Đơn 25.000₫ và 125.000₫: `voucher_discount=0`, có ghi chú "Áp dụng cho đơn tối thiểu 150.000₫." | Đạt | Cần chụp lại trên trình duyệt |
+| 9.2-09 | Voucher không tồn tại | Nhập mã `KHONGCO123` ở giỏ hàng | Báo "Mã giảm giá không tồn tại" | Gọi `applyVoucher('KHONGCO123')` trên `basket.php`: API trả 400 và trình duyệt bật thông báo "Mã giảm giá không tồn tại." | Đạt | `9.2-09-voucher-khong-ton-tai.png` |
+| 9.2-10 | Voucher chưa đủ điều kiện | Đơn dưới 150.000₫ → nhập `FRESH20K` | Có ghi chú đơn tối thiểu 150.000₫, không trừ tiền | Đơn `50.000₫` chọn `FRESH20K`: không giảm giá, hiện ghi chú "Áp dụng cho đơn tối thiểu 150.000₫.", tổng vẫn `70.000₫` | Đạt | `9.2-10-voucher-chua-du-dieu-kien.png` |
 | 9.2-11 | Đặt hàng thiếu tên hoặc số điện thoại | Ở `basket.php` để trống tên người nhận → đặt hàng | Báo cần nhập họ tên và số điện thoại, không tạo đơn | Để trống họ tên (`novalidate`) khi đặt hàng: báo "Vui lòng nhập họ tên người nhận và số điện thoại." | Đạt | `9.2-11-dat-hang-thieu-ten.png` |
 | 9.2-12 | Giỏ hàng trống | Vào `basket.php` khi chưa thêm gì → đặt hàng | Báo giỏ hàng trống | Đặt hàng khi giỏ trống báo "Giỏ hàng của bạn đang trống..." | Đạt | `9.2-12-gio-hang-trong.png` |
 | 9.2-13 | Ngày / giờ đơn hàng | Đặt 1 đơn → xem `orders.php` | Giờ hiển thị đúng theo giờ Việt Nam (UTC+7), khớp giờ trên máy | Đơn `NM26121483E160` ghi nhận `2026-12-14 13:45:02` (đúng giờ +07:00) | Đạt | `9.2-13-ngay-gio-don-hang.png` |
@@ -134,10 +134,10 @@ Chạy theo 5 lượt dưới đây. Mỗi lượt mở **một trang** rồi l�
 
 | STT | Nội dung kiểm tra | Các bước chạy | Kết quả mong đợi | Kết quả thực tế | Kết quả | Ảnh |
 |---|---|---|---|---|---|---|
-| 9.3-01 | Khách thường mở trang quản trị | Đăng nhập `0901234567` → mở thẳng `http://localhost/FreshMart/admin_products.php` | Bị chặn, chuyển về trang chủ, báo không có quyền | Đăng nhập khách rồi mở `admin_products.php`: nhận 302 → `index.php` | Đạt | Cần chụp màn hình thông báo |
-| 9.3-02 | Chưa đăng nhập mở trang quản trị | Mở `admin_products.php` khi chưa đăng nhập | Chuyển về `login.php`, báo cần đăng nhập | Chưa đăng nhập: nhận 302 → `login.php` | Đạt | Cần chụp màn hình thông báo |
-| 9.3-03 | Khách thường gọi API xuất CSV | Đăng nhập khách → mở `admin_products.php?action=export_csv` | Bị chặn, không tải được tệp | Đăng nhập khách, gọi `?action=export_csv`: nhận 302 → `index.php`, không có tệp | Đạt | Cần chụp lại |
-| 9.3-04 | Admin dùng được toàn bộ chức năng | Đăng nhập `0909999999` → thử thêm, sửa, xóa, nhập, xuất CSV | Mọi chức năng chạy bình thường | Đăng nhập admin: `admin_products.php` trả 200; xuất CSV và tải CSV mẫu chạy được. Thêm, sửa, xóa chưa thử | Đạt (mới thử trang và tải tệp) | Cần chạy thêm thêm/sửa/xóa |
+| 9.3-01 | Khách thường mở trang quản trị | Đăng nhập `0901234567` → mở thẳng `http://localhost/FreshMart/admin_products.php` | Bị chặn, chuyển về trang chủ, báo không có quyền | Khách `0901234567` mở `admin_products.php` bị chặn, chuyển về `index.php` và báo "Bạn không có quyền truy cập khu vực quản trị." | Đạt | `9.3-01-khach-mo-quan-tri.png` |
+| 9.3-02 | Chưa đăng nhập mở trang quản trị | Mở `admin_products.php` khi chưa đăng nhập | Chuyển về `login.php`, báo cần đăng nhập | Chưa đăng nhập mở `admin_products.php` bị chuyển về `login.php` kèm cảnh báo "Vui lòng đăng nhập để tiếp tục." | Đạt | `9.3-02-chua-dang-nhap-quan-tri.png` |
+| 9.3-03 | Khách thường gọi API xuất CSV | Đăng nhập khách → mở `admin_products.php?action=export_csv` | Bị chặn, không tải được tệp | Khách gọi `admin_products.php?action=export_csv` bị chặn, chuyển về `index.php` và không tải được tệp | Đạt | `9.3-03-khach-xuat-csv.png` |
+| 9.3-04 | Admin dùng được toàn bộ chức năng | Đăng nhập `0909999999` → thử thêm, sửa, xóa, nhập, xuất CSV | Mọi chức năng chạy bình thường | Đã kiểm chứng đầy đủ thêm (`9.1-01`), sửa (`9.1-03`), xóa (`9.1-04`), nhập CSV (`9.4-01`), xuất CSV và tải CSV mẫu (`9.4-09`, `9.4-11`) | Đạt | `9.1-01-them-san-pham.png`, `9.4-01-csv-du-lieu-dung.png` |
 | 9.3-05 | Gửi biểu mẫu xóa không có CSRF token | Mở DevTools, xóa trường `csrf_token` trong form xóa → gửi | Bị từ chối, báo "Yêu cầu không hợp lệ (CSRF token không khớp)" | Xóa `csrf_token` khỏi form xóa rồi gửi: bị từ chối với lỗi "Yêu cầu không hợp lệ (CSRF token không khớp)." | Đạt | `9.3-05-xoa-csrf-form.png` |
 | 9.3-06 | Gọi API giỏ hàng không có CSRF token | Dùng DevTools gửi POST tới `api/basket.php` không có header `X-CSRF-Token` | Trả mã 403 kèm JSON lỗi CSRF | Không token và token sai: đều nhận 403, JSON "Phiên làm việc không hợp lệ hoặc đã hết hạn (CSRF)". Giỏ hàng không đổi | Đạt | Cần chụp màn hình DevTools |
 | 9.3-07 | Thử chèn mã độc vào tên sản phẩm | Thêm sản phẩm tên `<script>alert(1)</script>` → xem ở bảng, danh mục, giỏ hàng | Mã độc hiện thành chữ, không chạy, không có hộp alert | Tên sản phẩm `<script>alert(1)</script>` hiển thị dạng chữ thuần trên catalog/admin, không chạy alert | Đạt | `9.3-07-xss-ten-san-pham.png` |
@@ -147,7 +147,7 @@ Chạy theo 5 lượt dưới đây. Mỗi lượt mở **một trang** rồi l�
 | 9.3-11 | Đổi mã phiên sau khi đăng nhập | Ghi mã cookie trước và sau khi đăng nhập | Hai mã khác nhau (chống cố định phiên) | Mã phiên trước và sau khi đăng nhập khác nhau | Đạt | Cần chụp DevTools |
 | 9.3-12 | Đăng xuất xóa phiên | Đăng xuất → dùng lại cookie cũ để mở `orders.php` | Không dùng lại được, phải đăng nhập lại | Sau đăng xuất, gắn lại cookie `PHPSESSID` cũ mở `orders.php` vẫn ở trạng thái khách vãng lai (đã hủy phiên) | Đạt | `9.3-12-dang-xuat-xoa-phien.png` |
 | 9.3-13 | Rà mã nguồn SQL | Tìm các câu SQL trong mã | Mọi câu SQL có dữ liệu người dùng đều dùng dấu `?` (prepared statements) | Rà 34 chỗ gọi SQL: dữ liệu người dùng đều truyền qua `?`. Chỗ ghép chuỗi duy nhất ở `orders.php` chỉ ghép số dấu `?`, không ghép dữ liệu | Đạt (rà mã) | Không cần ảnh |
-| 9.3-14 | Rà chỗ in dữ liệu ra trang | Tìm các chỗ in biến trong mã | Dữ liệu hiển thị đều qua hàm `h()` | Không tìm thấy chỗ in biến nào thiếu `h()`. Thử `h('<script>alert("x")</script>')` ra `&lt;script&gt;` | Đạt (rà mã) | Cần chụp mục 9.3-07 |
+| 9.3-14 | Rà chỗ in dữ liệu ra trang | Tìm các chỗ in biến trong mã | Dữ liệu hiển thị đều qua hàm `h()` | Không tìm thấy chỗ in biến nào thiếu `h()`. Thử `h('<script>alert("x")</script>')` ra `&lt;script&gt;` và đã kiểm chứng trên trình duyệt ở `9.3-07` | Đạt (rà mã + trình duyệt) | `9.3-07-xss-ten-san-pham.png` |
 | 9.3-15 | Rà mật khẩu trong mã | Tìm `password` trong thư mục dự án và kiểm tra `.gitignore` | Không có mật khẩu thật; `config/db.local.php` bị bỏ qua khi commit | `.gitignore` có `/config/db.local.php` và `.env`. Mã đọc cấu hình từ biến môi trường hoặc `db.local.php` | Đạt (rà mã) | Không cần ảnh |
 | 9.3-16 | Khách thường đổi trạng thái đơn | Đăng nhập khách → mở DevTools, tạo POST tới `orders.php` với `action=update_status` | Bị bỏ qua, trạng thái đơn không đổi | Khách thường gửi POST `action=update_status` tới `orders.php` bị bỏ qua (`$isAdmin=false`), không đổi trạng thái | Đạt | `9.3-16-khach-doi-trang-thai-don.png` |
 
@@ -213,7 +213,6 @@ Chạy theo 5 lượt dưới đây. Mỗi lượt mở **một trang** rồi l�
 |---|---|---|---|---|---|---|
 | 1 | `login.php` không gọi `consume_flash()` nên không hiện thông báo lỗi khi `require_login()` chuyển hướng về | Trung bình | 9.4-07 | Bổ sung `$flash = consume_flash()` và khối hiển thị thông báo ở `login.php` | Đã sửa & chạy lại đạt | 14/12/2026 |
 | 2 | `admin_products.php` kiểm tra `$existingSlugs` trước `$seenInFile` khi nhập CSV, làm dòng trùng trong file báo nhầm thành trùng CSDL | Trung bình | 9.4-03 | Đảo thứ tự kiểm tra `isset($seenInFile[$slug])` trước `isset($existingSlugs[$slug])` | Đã sửa & chạy lại đạt | 14/12/2026 |
-| 3 | | | | | | |
 
 **Mức độ:** Cao (không dùng được) · Trung bình (sai kết quả) · Thấp (giao diện, câu chữ)
 
@@ -251,7 +250,6 @@ Không thao tác trên trình duyệt, nên các mục dưới đây **vẫn c�
 | Chạy thử quy tắc nhập CSV trên 5 tệp mẫu | Chép lại quy tắc kiểm tra của `admin_products.php`, chạy bằng PHP CLI, không ghi vào DB | A: 3 nhận, 0 lỗi · B: 1 nhận, 2 lỗi · C: 1 nhận, 2 lỗi · D: báo tệp trống · E: báo thiếu cột `brand`, `stock_qty` | 9.4-01 đến 9.4-05 (mới thử quy tắc) |
 
 **Việc còn lại của Tester**
-1. Chạy lại các mục đã đánh dấu bằng tay trên trình duyệt và chụp ảnh vào `docs/screenshots/`.
-2. Chạy 49 mục còn `Chưa chạy`, nhất là toàn bộ phần 9.4 (nhập CSV), phần 8 (giao diện) và các mục mới 9.1-18 đến 9.1-22 (trạng thái đơn, hủy đơn).
-3. Ghi tên mình vào cột **Ảnh** và vào mục 8 (Kết luận) sau khi chụp.
+1. Chụp bổ sung 7 ảnh minh chứng thao tác công cụ ngoài trình duyệt (DevTools / phpMyAdmin / Excel) vào `docs/screenshots/`: `9.3-06` (DevTools POST không CSRF), `9.3-09` (phpMyAdmin `password_hash`), `9.3-10` & `9.3-11` (DevTools → Cookies `HttpOnly`/`SameSite=Lax` và đổi mã phiên), `9.4-09`..`9.4-11` (tệp CSV xuất mở bằng Excel, nội dung tệp, tệp CSV mẫu).
+2. Kiểm tra lại kết quả, điền tên người chạy thử và ký xác nhận ở Mục 8 (Kết luận) cùng Trưởng nhóm trước khi nộp.
 
