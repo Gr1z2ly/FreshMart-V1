@@ -7,7 +7,7 @@
 
 | STT | Họ và tên | Mã sinh viên | Vai trò | Trách nhiệm chính |
 |-----|-----------|--------------|---------|-------------------|
-| 1 | Bun Hin Thăm Ma Vị Chia | 2023AN050 | Coordinator (Trưởng nhóm) | Trưởng nhóm, điều phối, giữ nhịp, chốt kết luận từng nhiệm vụ |
+| 1 | Bun Hin Thăm Ma Vị Chai | 2023AN050 | Coordinator (Trưởng nhóm) | Trưởng nhóm, điều phối, giữ nhịp, chốt kết luận từng nhiệm vụ |
 | 2 | Bạc Thị Phương Hằng | 2023A1169 | Navigator | Tra giáo trình mục 1.1–1.12, kiểm chứng thông tin nhóm nêu |
 | 3 | Hạ Minh Khánh | 2023A0886 | Driver | Ghi trực tiếp kết quả vào PROGRESS.md |
 | 4 | PAOTHOR_THAN_SA_MAY | 2023A107 | Tester | Chạy thử trên máy, chụp ảnh minh chứng |

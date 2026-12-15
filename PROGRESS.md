@@ -12,7 +12,7 @@
 
 | Viết tắt | Họ và tên | Mã sinh viên | Vai trò |
 |---|---|---|---|
-| Coordinator | Bun Hin Thăm Ma Vị Chia | 2023AN050 | Trưởng nhóm |
+| Coordinator | Bun Hin Thăm Ma Vị Chai | 2023AN050 | Trưởng nhóm |
 | Navigator | Bạc Thị Phương Hằng | 2023A1169 | Kiểm chứng tài liệu |
 | Driver | Hạ Minh Khánh | 2023A0886 | Ghi tiến độ, làm giao diện |
 | Tester | PAOTHOR_THAN_SA_MAY | 2023A107 | Chạy thử, chụp ảnh |

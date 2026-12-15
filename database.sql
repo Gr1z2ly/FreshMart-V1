@@ -156,7 +156,7 @@ SET FOREIGN_KEY_CHECKS = 1;
 -- 3) Quản trị viên (admin): SĐT 0909999999 | Mật khẩu: password123
 INSERT INTO `taikhoan` (`id`, `phone`, `password_hash`, `full_name`, `date_of_birth`, `gender`, `role`, `referral_code`, `points`) VALUES
 (1, '0901234567', '$2y$10$H7jrbCkH65un4PwQLR2nL.YZdrSMhhaE6YASnro.Wos7C2bxxZS2K', 'Nguyễn Văn An', '1999-05-15', 'male', 'customer', 'WINX2026', 250),
-(2, '0889911504', '$2y$10$8JBWCPJABVdOLJGllIgrYOkHzRIgBBkAAAvV8O/Tbp6cElapo/3zO', 'Bun Hin Thăm Ma Vị Chia', '2004-04-15', 'male', 'customer', NULL, 50),
+(2, '0889911504', '$2y$10$8JBWCPJABVdOLJGllIgrYOkHzRIgBBkAAAvV8O/Tbp6cElapo/3zO', 'Bun Hin Thăm Ma Vị Chai', '2004-04-15', 'male', 'customer', NULL, 50),
 (3, '0909999999', '$2y$10$H7jrbCkH65un4PwQLR2nL.YZdrSMhhaE6YASnro.Wos7C2bxxZS2K', 'Trần Thị Quản Lý', '1995-08-20', 'female', 'admin', NULL, 0);
 
 -- Danh mục
